@@ -184,7 +184,7 @@
     }
     $('#tapaImg').src = g.tapa; $('#tapaImg').alt = 'Portada del cuento ' + g.titulo;
     $('#probarTxt').textContent = g.txt;
-    $('#probarFull').href = 'jugar.html?c=' + elegido;
+    $('#probarFull').href = 'cuento.html?c=' + elegido;
     $$('.tabs button').forEach(function (x) { var on = x.dataset.c === elegido; x.classList.toggle('is-on', on); x.setAttribute('aria-pressed', on); });
   }
   function jugarAqui() {
