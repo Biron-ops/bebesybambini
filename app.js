@@ -1,0 +1,185 @@
+(function () {
+  var C = window.BB || {};
+  var $ = function (s, r) { return (r || document).querySelector(s); };
+  var $$ = function (s, r) { return Array.prototype.slice.call((r || document).querySelectorAll(s)); };
+  var reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  /* ---------- precio, links y cuenta regresiva ---------- */
+  var fin = new Date(C.finOferta || '2027-01-06T23:59:59').getTime();
+  var enOferta = Date.now() < fin;
+  var precio = enOferta ? C.precioOferta : C.precioNormal;
+  $$('.js-precio').forEach(function (e) { e.textContent = 'US$ ' + precio; });
+  $('#precioGrande').textContent = precio;
+  if (!enOferta) {
+    $('#antes').textContent = 'Colección completa';
+    $('#nota').textContent = '15 cuentos, pago único';
+    $('#reloj').style.display = 'none';
+    $('.sobre').style.display = 'none';
+  } else {
+    $('#antes').innerHTML = 'Desde el 7 de enero: <s>US$ ' + C.precioNormal + '</s>';
+  }
+
+  var ig = 'https://instagram.com/' + (C.instagram || 'bebesybambini');
+  var igDM = 'https://ig.me/m/' + (C.instagram || 'bebesybambini');
+  $$('.js-ig').forEach(function (a) { a.href = ig; });
+  $$('.js-iguser').forEach(function (e) { e.textContent = '@' + (C.instagram || 'bebesybambini'); });
+  $$('.js-comprar').forEach(function (a) {
+    // el botón de la sección Precio y el flotante siempre llevan a comprar
+    if (C.linkCompra) { a.href = C.linkCompra; a.target = '_blank'; a.rel = 'noopener'; }
+    else if (a.closest('.ticket')) { a.href = igDM; a.target = '_blank'; a.rel = 'noopener'; }
+  });
+
+  var dos = function (n) { return (n < 10 ? '0' : '') + n; };
+  function reloj() {
+    var t = Math.max(0, fin - Date.now());
+    var s = Math.floor(t / 1000);
+    $('#rd').textContent = dos(Math.floor(s / 86400));
+    $('#rh').textContent = dos(Math.floor(s % 86400 / 3600));
+    $('#rm').textContent = dos(Math.floor(s % 3600 / 60));
+    $('#rs').textContent = dos(s % 60);
+  }
+  if (enOferta) { reloj(); setInterval(reloj, 1000); }
+  $('#anio').textContent = new Date().getFullYear();
+
+  /* ---------- Pelusa dentro del teléfono ---------- */
+  var jugar = $('#jugar');
+  jugar.addEventListener('click', function () {
+    var f = document.createElement('iframe');
+    f.src = 'cuentos/pelusa.html';
+    f.title = '¿Dónde está Pelusa? — cuento interactivo';
+    f.allow = 'autoplay';
+    jugar.parentNode.appendChild(f);
+    jugar.remove();
+    f.focus();
+  });
+
+  /* ---------- voces ---------- */
+  var vozTxt = {
+    nina: 'Una niña les lee cada página, con rimas, sonidos y personajes que se mueven al tocarlos.',
+    nino: 'Un niño les lee cada página, con rimas, sonidos y personajes que se mueven al tocarlos.'
+  };
+  $$('.cara').forEach(function (b) {
+    b.addEventListener('click', function () {
+      $$('.cara').forEach(function (o) { o.classList.toggle('is-on', o === b); o.setAttribute('aria-pressed', o === b); });
+      $('#vozTxt').textContent = vozTxt[b.dataset.voz];
+      if (window.gsap && !reduce) gsap.fromTo(b.querySelector('img'), { rotate: -12 }, { rotate: 0, duration: .9, ease: 'elastic.out(1,.35)' });
+    });
+  });
+
+  /* ---------- sin GSAP: mostrar todo ---------- */
+  if (!window.gsap || !window.ScrollTrigger) { document.documentElement.classList.remove('js'); return; }
+  gsap.registerPlugin(ScrollTrigger);
+
+  if (reduce) { document.documentElement.classList.remove('js'); return; }
+
+  /* ---------- scroll suave ---------- */
+  if (window.Lenis) {
+    var lenis = new Lenis({ lerp: .1, smoothWheel: true });
+    lenis.on('scroll', ScrollTrigger.update);
+    gsap.ticker.add(function (t) { lenis.raf(t * 1000); });
+    gsap.ticker.lagSmoothing(0);
+    $$('a[href^="#"]').forEach(function (a) {
+      a.addEventListener('click', function (e) {
+        var id = a.getAttribute('href');
+        if (id.length < 2 || !$(id)) return;
+        e.preventDefault(); lenis.scrollTo(id, { offset: -10, duration: 1.4 });
+      });
+    });
+  }
+
+  /* ---------- títulos palabra por palabra ---------- */
+  $$('.js-parte').forEach(function (h) {
+    var out = [];
+    Array.prototype.slice.call(h.childNodes).forEach(function (n) {
+      if (n.nodeType === 3) {
+        n.textContent.split(/(\s+)/).forEach(function (w) {
+          if (!w) return;
+          out.push(/^\s+$/.test(w) ? document.createTextNode(w) : mk(document.createTextNode(w)));
+        });
+      } else if (n.nodeName === 'BR') { out.push(n.cloneNode()); }
+      else {
+        // <em> con varias palabras: cada palabra en su propia caja
+        var words = n.textContent.split(/(\s+)/);
+        words.forEach(function (w) {
+          if (!w) return;
+          if (/^\s+$/.test(w)) { out.push(document.createTextNode(w)); return; }
+          var e = n.cloneNode(false); e.textContent = w; out.push(mk(e));
+        });
+      }
+    });
+    h.textContent = ''; out.forEach(function (n) { h.appendChild(n); });
+    function mk(node) { var w = document.createElement('span'); w.className = 'w'; var i = document.createElement('span'); i.appendChild(node); w.appendChild(i); return w; }
+    gsap.from(h.querySelectorAll('.w>span'), {
+      yPercent: 105, rotate: 4, duration: 1, ease: 'expo.out', stagger: .06,
+      scrollTrigger: { trigger: h, start: 'top 85%' }
+    });
+  });
+
+  $$('.js-in').forEach(function (e) {
+    if (e.closest('.hero')) return;
+    gsap.to(e, { opacity: 1, y: 0, duration: 1, ease: 'power3.out', scrollTrigger: { trigger: e, start: 'top 88%' } });
+  });
+
+  /* ---------- entrada de la portada ---------- */
+  var tl = gsap.timeline({ defaults: { ease: 'expo.out' } });
+  tl.from('.titulo .pal', { yPercent: 110, duration: 1.3, stagger: .12 })
+    .to('.hero .js-in', { opacity: 1, y: 0, duration: 1, stagger: .1 }, '-=.9')
+    .from('.escena .pj:not(.pj--tren)', { scale: 0, rotate: -20, transformOrigin: '50% 100%', duration: 1.1, ease: 'elastic.out(1,.5)', stagger: .08 }, '-=.9')
+    .from('.flota .pj', { opacity: 0, scale: .4, duration: 1, stagger: .08 }, '<');
+
+  // trencito que cruza la escena
+  gsap.fromTo('.pj--tren', { left: '-20%' }, { left: '110%', duration: 16, ease: 'none', repeat: -1, delay: 1.2 });
+
+  // parallax con el mouse
+  var pjs = $$('.hero [data-p]');
+  var movers = pjs.map(function (p) { return { x: gsap.quickTo(p, 'x', { duration: .9, ease: 'power3' }), y: gsap.quickTo(p, 'y', { duration: .9, ease: 'power3' }), k: parseFloat(p.dataset.p) }; });
+  $('.hero').addEventListener('pointermove', function (e) {
+    var nx = e.clientX / innerWidth - .5, ny = e.clientY / innerHeight - .5;
+    movers.forEach(function (m) { m.x(nx * 40 * m.k); m.y(ny * 26 * m.k); });
+  });
+
+  // parallax al bajar
+  gsap.to('.hero__txt', { yPercent: -18, opacity: .2, ease: 'none', scrollTrigger: { trigger: '.hero', start: 'top top', end: 'bottom top', scrub: true } });
+  gsap.to('.flota', { yPercent: -30, ease: 'none', scrollTrigger: { trigger: '.hero', start: 'top top', end: 'bottom top', scrub: true } });
+  gsap.to('.escena', { yPercent: 14, ease: 'none', scrollTrigger: { trigger: '.hero', start: 'top top', end: 'bottom top', scrub: true } });
+
+  /* ---------- cabecera y botón flotante ---------- */
+  var cab = $('#cab'), flot = $('.flotante'), ult = 0;
+  ScrollTrigger.create({
+    start: 0, end: 'max',
+    onUpdate: function (s) {
+      var y = s.scroll(), h = $('.hero').offsetHeight;
+      cab.classList.toggle('is-solida', y > h - 90);
+      cab.classList.toggle('is-oculta', y > ult && y > 400);
+      ult = y;
+      var p = $('#precio').getBoundingClientRect();
+      var enPrecio = p.top < innerHeight && p.bottom > 0;
+      flot.classList.toggle('is-on', y > h * .8 && !enPrecio);
+    }
+  });
+
+  /* ---------- teléfono ---------- */
+  gsap.from('.js-tel', { y: 120, rotate: 6, duration: 1.4, ease: 'expo.out', scrollTrigger: { trigger: '.probar', start: 'top 70%' } });
+  gsap.from('.pj--asoma', { xPercent: -60, rotate: -10, duration: 1.2, ease: 'back.out(2)', scrollTrigger: { trigger: '.probar', start: 'top 55%' } });
+
+  /* ---------- colección horizontal ---------- */
+  var mm = gsap.matchMedia();
+  mm.add('(min-width: 761px)', function () {
+    var pista = $('#pista');
+    var dist = function () { return Math.max(0, pista.scrollWidth - innerWidth); };
+    gsap.to(pista, {
+      x: function () { return -dist(); }, ease: 'none',
+      scrollTrigger: { trigger: '.coleccion', start: 'top top', end: function () { return '+=' + dist(); }, pin: '.coleccion__fijo', scrub: 1, invalidateOnRefresh: true, anticipatePin: 1 }
+    });
+    gsap.to('#barra', { scale: 1, ease: 'none', scrollTrigger: { trigger: '.coleccion', start: 'top top', end: function () { return '+=' + dist(); }, scrub: true } });
+    gsap.from('.libro', { y: 80, opacity: 0, duration: 1, ease: 'expo.out', stagger: .07, scrollTrigger: { trigger: '.coleccion', start: 'top 60%' } });
+  });
+
+  /* ---------- emociones, pasos, pantallas ---------- */
+  gsap.from('.emo__fila li', { y: 100, rotate: function (i) { return (i % 2 ? 1 : -1) * 8; }, opacity: 0, duration: 1.1, ease: 'back.out(1.6)', stagger: .08, scrollTrigger: { trigger: '.emo__fila', start: 'top 85%' } });
+  gsap.from('.pantallas img', { y: 120, duration: 1.3, ease: 'expo.out', stagger: .1, scrollTrigger: { trigger: '.pantallas', start: 'top 90%' } });
+  gsap.from('.ticket', { y: 80, scale: .96, duration: 1.2, ease: 'expo.out', scrollTrigger: { trigger: '.ticket', start: 'top 85%' } });
+  gsap.from('.cierre__pj img', { y: 140, rotate: function (i) { return (i % 2 ? 1 : -1) * 14; }, duration: 1.2, ease: 'elastic.out(1,.55)', stagger: .09, scrollTrigger: { trigger: '.cierre', start: 'top 75%' } });
+
+  addEventListener('load', function () { ScrollTrigger.refresh(); });
+})();
