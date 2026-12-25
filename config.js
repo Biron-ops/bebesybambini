@@ -11,6 +11,7 @@ window.BB = {
   // Ejemplo: Mercado Pago para Argentina, y dLocal Go en linkCompra para el resto.
   //   ARS: "https://mpago.la/xxxxxx",
   linksPorMoneda: {
+    ARS: "https://mpago.la/1U4qwgG"
   },
 
   // Usuario de Instagram, sin @
