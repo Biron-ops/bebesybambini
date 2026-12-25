@@ -33,6 +33,7 @@ window.BB = {
   // con Mercado Pago). Si está cargado, se muestra este y no el convertido.
   // Ejemplo:  ARS: { oferta: 19900, normal: 29900 },
   preciosFijos: {
+    ARS: { oferta: 21102, normal: 33400 }
   },
 
   // Cotizaciones de respaldo (1 dólar = ...), por si no se puede bajar la del día.
