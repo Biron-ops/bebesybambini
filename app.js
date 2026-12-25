@@ -146,9 +146,11 @@
   var igDM = 'https://ig.me/m/' + (C.instagram || 'bebesybambini');
   $$('.js-ig').forEach(function (a) { a.href = ig; });
   $$('.js-iguser').forEach(function (e) { e.textContent = '@' + (C.instagram || 'bebesybambini'); });
+  var LINK = (C.linksPorMoneda || {})[MON] || C.linkCompra || '';
+  try { localStorage.setItem('bb-link', LINK); } catch (e) {}
   $$('.js-comprar').forEach(function (a) {
     // el botón de la sección Precio y el flotante siempre llevan a comprar
-    if (C.linkCompra) { a.href = C.linkCompra; a.target = '_blank'; a.rel = 'noopener'; }
+    if (LINK) { a.href = LINK; a.target = '_blank'; a.rel = 'noopener'; }
     else if (a.closest('.ticket')) { a.href = igDM; a.target = '_blank'; a.rel = 'noopener'; }
   });
 

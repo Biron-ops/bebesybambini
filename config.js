@@ -7,6 +7,12 @@ window.BB = {
   // Mientras esté vacío, los botones de compra abren un mensaje por Instagram.
   linkCompra: "",
 
+  // Link de pago según la moneda del visitante (le gana a linkCompra).
+  // Ejemplo: Mercado Pago para Argentina, y dLocal Go en linkCompra para el resto.
+  //   ARS: "https://mpago.la/xxxxxx",
+  linksPorMoneda: {
+  },
+
   // Usuario de Instagram, sin @
   instagram: "bebesybambini",
 

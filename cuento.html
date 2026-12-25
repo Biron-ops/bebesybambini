@@ -40,7 +40,7 @@ iframe{flex:1;width:100%;border:0;display:block;background:#fde3ef}
   </div>
 </header>
 <iframe id="cuento" title="Cuento interactivo" allow="autoplay"></iframe>
-<script src="config.js?v=2"></script>
+<script src="config.js?v=3"></script>
 <script>
 {
   const C = window.BB || {};
@@ -51,9 +51,11 @@ iframe{flex:1;width:100%;border:0;display:block;background:#fde3ef}
   f.src = CUENTOS[elegido][0];
   f.title = CUENTOS[elegido][1] + ' — cuento interactivo';
   document.title = CUENTOS[elegido][1] + ' · Bebesybambini';
-  if (C.linkCompra) {
+  let link = C.linkCompra || '';
+  try { link = localStorage.getItem('bb-link') || link; } catch (e) {}
+  if (link) {
     const b = document.getElementById('comprar');
-    b.href = C.linkCompra; b.target = '_blank'; b.rel = 'noopener';
+    b.href = link; b.target = '_blank'; b.rel = 'noopener';
   }
   const pc = document.getElementById('pc'), raiz = document.documentElement;
   const pedir = raiz.requestFullscreen || raiz.webkitRequestFullscreen;
