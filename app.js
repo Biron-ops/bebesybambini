@@ -8,16 +8,139 @@
   var fin = new Date(C.finOferta || '2027-01-06T23:59:59').getTime();
   var enOferta = Date.now() < fin;
   var precio = enOferta ? C.precioOferta : C.precioNormal;
-  $$('.js-precio').forEach(function (e) { e.textContent = 'US$ ' + precio; });
-  $('#precioGrande').textContent = precio;
   if (!enOferta) {
     $('#antes').textContent = 'Colección completa';
     $('#nota').textContent = '15 cuentos, pago único';
     $('#reloj').style.display = 'none';
     $('.sobre').style.display = 'none';
   } else {
-    $('#antes').innerHTML = 'Desde el 7 de enero: <s>US$ ' + C.precioNormal + '</s>';
+    $('#antes').innerHTML = 'Desde el 7 de enero: <s id="precioAntes"></s>';
   }
+
+
+  /* ---------- moneda del país ---------- */
+  // zona horaria -> [moneda, formato]
+  var EURO = 'Madrid Canary Ceuta Paris Berlin Rome Lisbon Madeira Azores Amsterdam Brussels Vienna Dublin Helsinki Athens Luxembourg Monaco Malta Bratislava Ljubljana Tallinn Riga Vilnius Zagreb Andorra San_Marino Vatican Busingen'.split(' ');
+  var ZONAS = {
+    'America/Mexico_City': 'MXN', 'America/Cancun': 'MXN', 'America/Merida': 'MXN', 'America/Monterrey': 'MXN', 'America/Matamoros': 'MXN', 'America/Chihuahua': 'MXN', 'America/Ciudad_Juarez': 'MXN', 'America/Ojinaga': 'MXN', 'America/Mazatlan': 'MXN', 'America/Hermosillo': 'MXN', 'America/Tijuana': 'MXN', 'America/Bahia_Banderas': 'MXN',
+    'America/Santiago': 'CLP', 'America/Punta_Arenas': 'CLP', 'Pacific/Easter': 'CLP',
+    'America/Bogota': 'COP', 'America/Lima': 'PEN', 'America/Montevideo': 'UYU', 'America/Asuncion': 'PYG',
+    'America/La_Paz': 'BOB', 'America/Costa_Rica': 'CRC', 'America/Santo_Domingo': 'DOP', 'America/Guatemala': 'GTQ',
+    'Europe/London': 'GBP', 'America/Sao_Paulo': 'BRL', 'America/Bahia': 'BRL', 'America/Fortaleza': 'BRL', 'America/Recife': 'BRL', 'America/Belem': 'BRL', 'America/Manaus': 'BRL', 'America/Cuiaba': 'BRL', 'America/Campo_Grande': 'BRL', 'America/Maceio': 'BRL', 'America/Porto_Velho': 'BRL', 'America/Rio_Branco': 'BRL', 'America/Araguaina': 'BRL', 'America/Santarem': 'BRL', 'America/Boa_Vista': 'BRL'
+  };
+  var REGION = { ES: 'EUR', AR: 'ARS', MX: 'MXN', CL: 'CLP', CO: 'COP', PE: 'PEN', UY: 'UYU', PY: 'PYG', BO: 'BOB', CR: 'CRC', DO: 'DOP', GT: 'GTQ', BR: 'BRL', GB: 'GBP', FR: 'EUR', DE: 'EUR', IT: 'EUR', PT: 'EUR', IE: 'EUR', NL: 'EUR', BE: 'EUR', AT: 'EUR' };
+  var FORMATO = { EUR: 'es-ES', ARS: 'es-AR', MXN: 'es-MX', CLP: 'es-CL', COP: 'es-CO', PEN: 'es-PE', UYU: 'es-UY', PYG: 'es-PY', BOB: 'es-BO', CRC: 'es-CR', DOP: 'es-DO', GTQ: 'es-GT', BRL: 'pt-BR', GBP: 'en-GB', USD: 'es-US' };
+  var NOMBRE = { EUR: 'euros', ARS: 'pesos argentinos', MXN: 'pesos mexicanos', CLP: 'pesos chilenos', COP: 'pesos colombianos', PEN: 'soles', UYU: 'pesos uruguayos', PYG: 'guaraníes', BOB: 'bolivianos', CRC: 'colones', DOP: 'pesos dominicanos', GTQ: 'quetzales', BRL: 'reales', GBP: 'libras' };
+  // redondeo del precio grande y del precio por cuento
+  var PASO = { EUR: [1, .05], GBP: [1, .05], PEN: [1, .1], BRL: [1, .1], BOB: [1, .5], GTQ: [1, .5], MXN: [10, 1], UYU: [10, 1], DOP: [10, 1], ARS: [100, 10], CLP: [100, 10], CRC: [100, 10], COP: [1000, 100], PYG: [1000, 100] };
+
+  function detectar() {
+    var q = (location.search.match(/[?&]moneda=([A-Za-z]{3})/) || [])[1];
+    if (q) return q.toUpperCase();
+    if (C.monedaLocal === false) return 'USD';
+    var tz = '';
+    try { tz = Intl.DateTimeFormat().resolvedOptions().timeZone || ''; } catch (e) {}
+    if (/^America\/(Argentina\/|Buenos_Aires|Cordoba|Catamarca|Jujuy|Mendoza)/.test(tz)) return 'ARS';
+    if (/^(Europe|Atlantic|Africa)\/(.+)$/.test(tz) && EURO.indexOf(tz.split('/')[1]) > -1) return 'EUR';
+    if (ZONAS[tz]) return ZONAS[tz];
+    var langs = navigator.languages || [navigator.language || ''];
+    for (var i = 0; i < langs.length; i++) {
+      var r = (langs[i].split('-')[1] || '').toUpperCase();
+      if (REGION[r]) return REGION[r];
+    }
+    return 'USD';
+  }
+
+  var MON = detectar(), TASA = 1, FIJO = (C.preciosFijos || {})[MON];
+  if (!FORMATO[MON] || (MON !== 'USD' && !PASO[MON])) MON = 'USD';
+
+  function redondear(v, paso) { return Math.max(paso, Math.round(v / paso) * paso); }
+  function fmt(v, dec) {
+    if (MON === 'USD') return 'US$ ' + (dec ? v.toFixed(2).replace('.', ',') : Math.round(v));
+    try {
+      return new Intl.NumberFormat(FORMATO[MON], { style: 'currency', currency: MON, minimumFractionDigits: dec ? 2 : 0, maximumFractionDigits: dec ? 2 : 0 }).format(v);
+    } catch (e) { return MON + ' ' + v; }
+  }
+  function local(usd, tipo) {
+    if (MON === 'USD') return usd;
+    if (FIJO && FIJO[tipo] != null) return FIJO[tipo];
+    return redondear(usd * TASA, PASO[MON][0]);
+  }
+
+  function pintarPrecios() {
+    var ahora = local(precio, enOferta ? 'oferta' : 'normal');
+    var txt = fmt(ahora);
+    $$('.js-precio').forEach(function (e) { e.textContent = txt; });
+    var antes = $('#precioAntes'); if (antes) antes.textContent = fmt(local(C.precioNormal, 'normal'));
+
+    // precio grande: símbolo chico a un lado, número grande
+    var partes = [];
+    try {
+      partes = MON === 'USD' ? [{ type: 'currency', value: 'US$' }, { type: 'integer', value: String(ahora) }]
+        : new Intl.NumberFormat(FORMATO[MON], { style: 'currency', currency: MON, maximumFractionDigits: 0 }).formatToParts(ahora);
+    } catch (e) { partes = [{ type: 'currency', value: MON }, { type: 'integer', value: String(ahora) }]; }
+    var iCur = partes.findIndex(function (x) { return x.type === 'currency'; });
+    var num = partes.filter(function (x) { return x.type !== 'currency' && x.type !== 'literal'; }).map(function (x) { return x.value; }).join('');
+    var sim = iCur > -1 ? partes[iCur].value : '';
+    var antesNum = iCur === 0 || iCur === 1 && partes[0].type === 'minusSign';
+    $('#simA').textContent = antesNum ? sim : '';
+    $('#simB').textContent = antesNum ? '' : sim;
+    $('#precioGrande').textContent = num;
+    $('#precioBox').classList.toggle('largo', num.length > 3);
+    $('#precioBox').classList.toggle('mlargo', num.length > 6);
+
+    // precio por cuento
+    var pc = ahora / 15;
+    if (MON === 'USD') $('#porCuento').textContent = pc < 1 ? 'menos de US$ 1' : fmt(pc, true);
+    else {
+      var paso = PASO[MON][1];
+      $('#porCuento').textContent = 'unos ' + fmt(redondear(pc, paso), paso < 1);
+    }
+
+    // aviso de conversión
+    var conv = $('#conv'), faq = $('#faqMoneda');
+    if (MON === 'USD') { conv.hidden = true; faq.hidden = true; return; }
+    if (FIJO) {
+      conv.hidden = true;
+      faq.hidden = false;
+      $('#faqMonedaTxt').textContent = 'Pagas en ' + NOMBRE[MON] + ', el precio que ves en esta página.';
+    } else {
+      conv.hidden = false;
+      conv.textContent = 'Precio aproximado en ' + NOMBRE[MON] + '. Se cobra US$ ' + precio + '.';
+      faq.hidden = false;
+      $('#faqMonedaTxt').textContent = 'Te mostramos el precio aproximado en ' + NOMBRE[MON] + ' con la cotización del día. El cobro es de US$ ' + precio + ' y tu banco o tarjeta hace la conversión, así que el monto final puede variar un poco.';
+    }
+  }
+
+  function tasas() {
+    var k = MON.toLowerCase();
+    if (MON === 'USD' || FIJO) return Promise.resolve();
+    try {
+      var g = JSON.parse(localStorage.getItem('bb-tasas') || 'null');
+      if (g && Date.now() - g.t < 12 * 3600e3 && g.r[k]) { TASA = g.r[k]; return Promise.resolve(); }
+    } catch (e) {}
+    TASA = (C.tasasRespaldo || {})[k] || 1;
+    if (!(C.tasasRespaldo || {})[k]) MON = 'USD';
+    var urls = ['https://cdn.jsdelivr.net/npm/@fawazahmed0/currency-api@latest/v1/currencies/usd.min.json',
+                'https://latest.currency-api.pages.dev/v1/currencies/usd.min.json'];
+    function intentar(i) {
+      if (i >= urls.length) return Promise.resolve();
+      var ctl = window.AbortController ? new AbortController() : null;
+      var to = setTimeout(function () { if (ctl) ctl.abort(); }, 4000);
+      return fetch(urls[i], ctl ? { signal: ctl.signal } : {}).then(function (r) { return r.json(); }).then(function (d) {
+        clearTimeout(to);
+        if (d && d.usd && d.usd[k]) {
+          TASA = d.usd[k];
+          try { localStorage.setItem('bb-tasas', JSON.stringify({ t: Date.now(), r: d.usd })); } catch (e) {}
+        }
+      }).catch(function () { clearTimeout(to); return intentar(i + 1); });
+    }
+    return intentar(0);
+  }
+
+  if (MON !== 'USD' && !FIJO) TASA = (C.tasasRespaldo || {})[MON.toLowerCase()] || 1;
+  pintarPrecios();
+  tasas().then(pintarPrecios);
 
   var ig = 'https://instagram.com/' + (C.instagram || 'bebesybambini');
   var igDM = 'https://ig.me/m/' + (C.instagram || 'bebesybambini');
@@ -73,9 +196,6 @@
   $('#jugar').addEventListener('click', jugarAqui);
   $$('.tabs button').forEach(function (x) { x.addEventListener('click', function () { elegido = x.dataset.c; tapa(); }); });
 
-  /* ---------- precio por cuento ---------- */
-  var pc = precio / 15;
-  $('#porCuento').textContent = pc < 1 ? 'menos de US$ 1' : 'US$ ' + pc.toFixed(2).replace('.', ',');
   if (!enOferta) $('#bmTxt').textContent = '7 en español + 8 en inglés de regalo';
 
   /* ---------- voces ---------- */

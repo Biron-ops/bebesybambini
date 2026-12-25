@@ -15,5 +15,24 @@ window.BB = {
   precioNormal: 19,
 
   // Último momento del precio de Reyes (hora de quien mira la web)
-  finOferta: "2027-01-06T23:59:59"
+  finOferta: "2027-01-06T23:59:59",
+
+  // ---------- Moneda de cada país ----------
+  // La web detecta el país de quien la abre y muestra el precio convertido
+  // con la cotización del día. Ponelo en false para mostrar siempre dólares.
+  monedaLocal: true,
+
+  // Opcional: precio exacto en una moneda (por ejemplo si cobrás en pesos
+  // con Mercado Pago). Si está cargado, se muestra este y no el convertido.
+  // Ejemplo:  ARS: { oferta: 19900, normal: 29900 },
+  preciosFijos: {
+  },
+
+  // Cotizaciones de respaldo (1 dólar = ...), por si no se puede bajar la del día.
+  // Del 25/12/2026.
+  tasasRespaldo: {
+    eur: 0.934, gbp: 0.782, ars: 1630, mxn: 19.85, clp: 1014, cop: 3399,
+    uyu: 41.47, pen: 3.49, brl: 5.65, pyg: 6185, bob: 11.66, crc: 443,
+    dop: 60.74, gtq: 7.66
+  }
 };
