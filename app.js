@@ -66,6 +66,43 @@
     });
   });
 
+
+  /* ---------- en inglés: comparador y grilla ---------- */
+  var EN = [
+    ['pelusa', 'fluffy', '¿Dónde está Pelusa?', 'Where Is Fluffy?'],
+    ['tren', 'train', 'El tren de las letras', 'The Alphabet Train'],
+    ['bubo', 'bubo', 'Bubo y el nudo en la panza', 'Bubo and the Tummy Knot'],
+    ['gotita', 'droplet', 'Gotita y el fondo del mar', 'Droplet and the Bottom of the Sea'],
+    ['yosolito', 'myself', '¡Yo solito!', 'All By Myself!'],
+    ['colores', 'play', '¡A jugar! Colores y números', "Let's Play! Colors and Numbers"],
+    ['casita', 'house', '¡A dormir, casita!', 'Good Night, House!'],
+    [null, 'farm', null, 'Good Night, Farm!']
+  ];
+  var esImg = function (k) { return 'assets/img/' + k + '.webp' + (k === 'casita' ? '?v=2' : ''); };
+  var enImg = function (k) { return 'assets/img/en/' + k + '.webp'; };
+  $('#grillaEn').innerHTML = EN.map(function (e) {
+    return '<li><img src="' + enImg(e[1]) + '" alt="Portada de ' + e[3].replace(/"/g, '&quot;') + '" loading="lazy"><span>' + e[3] + '</span></li>';
+  }).join('');
+  var pares = EN.filter(function (e) { return e[0]; });
+  var actual = 3, lang = 'es';
+  $('#pares').innerHTML = pares.map(function (e, i) {
+    return '<button type="button" class="par' + (i === actual ? ' is-on' : '') + '" data-i="' + i + '"><img src="' + enImg(e[1]) + '" alt="">' + e[3] + '</button>';
+  }).join('');
+  function pintar() {
+    var e = pares[actual];
+    $('#duoEs').src = esImg(e[0]); $('#duoEs').alt = 'Portada de ' + e[2];
+    $('#duoEn').src = enImg(e[1]); $('#duoEn').alt = 'Portada de ' + e[3];
+    $('#duoEs').classList.toggle('is-on', lang === 'es');
+    $('#duoEn').classList.toggle('is-on', lang === 'en');
+    $$('.duo__idioma button').forEach(function (b) { var on = b.dataset.l === lang; b.classList.toggle('is-on', on); b.setAttribute('aria-pressed', on); });
+    $$('.par').forEach(function (b) { b.classList.toggle('is-on', +b.dataset.i === actual); });
+  }
+  $$('.duo__idioma button').forEach(function (b) { b.addEventListener('click', function () { lang = b.dataset.l; pintar(); }); });
+  $('#pares').addEventListener('click', function (ev) {
+    var b = ev.target.closest('.par'); if (!b) return;
+    actual = +b.dataset.i; lang = lang === 'es' ? 'en' : 'es'; pintar();
+  });
+
   /* ---------- sin GSAP: mostrar todo ---------- */
   if (!window.gsap || !window.ScrollTrigger) { document.documentElement.classList.remove('js'); return; }
   gsap.registerPlugin(ScrollTrigger);
@@ -175,6 +212,7 @@
     gsap.from('.libro', { y: 80, opacity: 0, duration: 1, ease: 'expo.out', stagger: .07, scrollTrigger: { trigger: '.coleccion', start: 'top 60%' } });
   });
 
+  gsap.from('#grillaEn li', { y: 90, opacity: 0, duration: 1, ease: 'back.out(1.5)', stagger: .07, scrollTrigger: { trigger: '#grillaEn', start: 'top 85%' } });
   /* ---------- emociones, pasos, pantallas ---------- */
   gsap.from('.emo__fila li', { y: 100, rotate: function (i) { return (i % 2 ? 1 : -1) * 8; }, opacity: 0, duration: 1.1, ease: 'back.out(1.6)', stagger: .08, scrollTrigger: { trigger: '.emo__fila', start: 'top 85%' } });
   gsap.from('.pantallas img', { y: 120, duration: 1.3, ease: 'expo.out', stagger: .1, scrollTrigger: { trigger: '.pantallas', start: 'top 90%' } });

@@ -14,7 +14,7 @@
 <link rel="icon" href="assets/pj/pelusa.svg">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;600;700;800&family=Instrument+Serif:ital@0;1&display=swap">
-<link rel="stylesheet" href="estilo.css?v=5">
+<link rel="stylesheet" href="estilo.css?v=6">
 <script>document.documentElement.classList.add('js')</script>
 <script type="application/ld+json">
 {"@context":"https://schema.org","@type":"Product","name":"Colección de 15 cuentos interactivos","brand":{"@type":"Brand","name":"Bebesybambini"},"description":"7 cuentos interactivos en español y 8 en inglés, con narración de niña o de niño, para celular, tablet y computadora.","image":"assets/img/carrusel1.webp","offers":{"@type":"Offer","priceCurrency":"USD","price":"12","availability":"https://schema.org/InStock"}}
@@ -152,6 +152,7 @@
           <p class="regalo">+ de regalo</p>
           <p class="ocho">8</p>
           <p class="enin">cuentos en inglés</p>
+          <a class="enver" href="#ingles">Míralos →</a>
           <ul>
             <li>Where Is Fluffy?</li><li>The Alphabet Train</li><li>Bubo and the Tummy Knot</li><li>Droplet and the Bottom of the Sea</li><li>All By Myself!</li><li>Let’s Play! Colors and Numbers</li><li>Good Night, House!</li><li>Good Night, Farm!</li>
           </ul>
@@ -162,9 +163,41 @@
   </div>
 </section>
 
+
+<!-- EN INGLÉS -->
+<section class="ingles" id="ingles">
+  <div class="ingles__cab">
+    <p class="num">03 — De regalo</p>
+    <h2 class="h2 js-parte">Y además, <em>in English.</em></h2>
+    <p class="p js-in">Con la colección te llevas 8 cuentos en inglés sin pagar nada más. Los mismos personajes, los mismos juegos y la voz de una niña o un niño que les lee en inglés.</p>
+  </div>
+
+  <div class="duo">
+    <div class="duo__tel js-in">
+      <div class="tel__marco">
+        <div class="tel__pantalla duo__pantalla">
+          <img id="duoEs" class="duo__img is-on" src="assets/img/gotita.webp" alt="Portada en español">
+          <img id="duoEn" class="duo__img" src="assets/img/en/droplet.webp" alt="Portada en inglés">
+        </div>
+      </div>
+      <div class="duo__idioma" role="group" aria-label="Idioma de la portada">
+        <button type="button" class="is-on" data-l="es" aria-pressed="true">Español</button>
+        <button type="button" data-l="en" aria-pressed="false">English</button>
+      </div>
+    </div>
+    <div class="duo__txt">
+      <p class="duo__lema js-in">Toca <b>English</b> y mira cómo cambia.</p>
+      <p class="p js-in">Elige un cuento para compararlo:</p>
+      <div class="duo__pares" id="pares"></div>
+    </div>
+  </div>
+
+  <ul class="grilla" id="grillaEn"></ul>
+</section>
+
 <!-- QUIÉN LEE -->
 <section class="voces">
-  <p class="num num--c">03 — La voz</p>
+  <p class="num num--c">04 — La voz</p>
   <h2 class="h2 h2--c js-parte">Tú eliges <em>quién</em> les lee el cuento.</h2>
   <div class="voces__caras">
     <button class="cara cara--nina is-on" type="button" data-voz="nina" aria-pressed="true"><img src="assets/pj/nina.svg" alt=""><span>Voz de niña</span></button>
@@ -177,7 +210,7 @@
 <!-- EMOCIONES -->
 <section class="emo">
   <div class="emo__cab">
-    <p class="num">04 — Lo que aprenden</p>
+    <p class="num">05 — Lo que aprenden</p>
     <h2 class="h2 js-parte">Jugando, <em>descubren.</em></h2>
     <p class="p js-in">Letras, colores, números, animales, rutinas y emociones. Y como Bubo, aprenden que ese nudo en la panza tiene nombre.</p>
   </div>
@@ -192,7 +225,7 @@
 
 <!-- CÓMO FUNCIONA -->
 <section class="como" id="como">
-  <p class="num">05 — Cómo funciona</p>
+  <p class="num">06 — Cómo funciona</p>
   <h2 class="h2 js-parte">Llega <em>al instante.</em><br>Sin envíos, sin instalar nada.</h2>
   <div class="como__grilla">
     <div class="paso js-in"><span class="paso__n">1</span><h3>Compras</h3><p>Pagas una sola vez, desde donde estés.</p></div>
@@ -211,7 +244,7 @@
   <div class="precio__fondo" aria-hidden="true">
     <img class="pj pj--p1" src="assets/pj/luna.svg" alt=""><img class="pj pj--p2" src="assets/pj/estrella.svg" alt=""><img class="pj pj--p3" src="assets/pj/caja.svg" alt="">
   </div>
-  <p class="num num--c num--claro">06 — El regalo de Reyes</p>
+  <p class="num num--c num--claro">07 — El regalo de Reyes</p>
   <h2 class="h2 h2--c h2--claro js-parte">El regalo que <em>llega esta misma noche.</em></h2>
 
   <div class="ticket js-in">
@@ -240,7 +273,7 @@
 
 <!-- PREGUNTAS -->
 <section class="faq">
-  <p class="num">07 — Preguntas</p>
+  <p class="num">08 — Preguntas</p>
   <h2 class="h2">Lo que <em>siempre</em> nos preguntan.</h2>
   <div class="faq__lista">
     <details><summary>¿Cómo recibo los cuentos?</summary><p>Al comprar, recibes el acceso en tu correo. No hay envíos ni esperas: llegan al instante, incluso la noche del 5 de enero.</p></details>
@@ -278,6 +311,6 @@
 <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/lenis@1.1.13/dist/lenis.min.js"></script>
-<script src="app.js?v=2"></script>
+<script src="app.js?v=3"></script>
 </body>
 </html>
