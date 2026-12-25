@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Cuento gratis · Bebesybambini</title>
+<meta name="theme-color" content="#170f4f">
+<link rel="icon" href="assets/pj/pelusa.svg">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@700;800&display=swap">
+<style>
+*{box-sizing:border-box;margin:0}
+html,body{height:100%}
+body{display:flex;flex-direction:column;background:#170f4f;font-family:"Baloo 2",system-ui,sans-serif;color:#fff}
+.barra{flex:none;display:flex;align-items:center;justify-content:space-between;gap:10px;padding:8px max(10px,env(safe-area-inset-left)) 8px 10px;min-height:60px}
+.volver{display:flex;align-items:center;gap:6px;color:#e3dbff;text-decoration:none;font-weight:700;font-size:15px;padding:8px 10px;border-radius:999px}
+.volver:hover{background:#ffffff14}
+.volver svg{width:18px;fill:none;stroke:currentColor;stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round}
+.marca{display:flex;align-items:center;gap:6px;font-weight:800;font-size:17px;color:#fff;text-decoration:none}
+.marca img{width:30px;height:30px}
+.comprar{display:inline-flex;align-items:center;min-height:44px;padding:0 20px;border-radius:999px;background:#ff4f8b;color:#fff;font-weight:800;font-size:16px;text-decoration:none;white-space:nowrap;box-shadow:0 4px 0 #d8327a;transition:transform .2s}
+.comprar:hover{transform:translateY(-2px)}
+.comprar:focus-visible,.volver:focus-visible{outline:3px solid #ffd23f;outline-offset:3px}
+iframe{flex:1;width:100%;border:0;display:block;background:#fde3ef}
+@media(max-width:520px){.marca span,.volver span{display:none}.comprar{padding:0 16px;font-size:15px}}
+</style>
+</head>
+<body>
+<header class="barra">
+  <a class="volver" href="index.html#probar"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg><span>Volver</span></a>
+  <a class="marca" href="index.html"><img src="assets/pj/pelusa.svg" alt=""><span>bebesybambini</span></a>
+  <a class="comprar" id="comprar" href="index.html#precio">Comprar los 15 cuentos</a>
+</header>
+<iframe id="cuento" title="Cuento interactivo" allow="autoplay"></iframe>
+<script src="config.js?v=2"></script>
+<script>
+{
+  const C = window.BB || {};
+  const CUENTOS = { pelusa: ['cuentos/pelusa.html', '¿Dónde está Pelusa?'], fluffy: ['cuentos/fluffy.html', 'Where Is Fluffy?'] };
+  const c = (location.search.match(/[?&]c=([a-z]+)/) || [])[1];
+  const elegido = CUENTOS[c] ? c : 'pelusa';
+  const f = document.getElementById('cuento');
+  f.src = CUENTOS[elegido][0];
+  f.title = CUENTOS[elegido][1] + ' — cuento interactivo';
+  document.title = CUENTOS[elegido][1] + ' · Bebesybambini';
+  if (C.linkCompra) {
+    const b = document.getElementById('comprar');
+    b.href = C.linkCompra; b.target = '_blank'; b.rel = 'noopener';
+  }
+  f.focus();
+}
+</script>
+</body>
+</html>

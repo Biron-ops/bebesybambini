@@ -371,3 +371,8 @@ main{overflow-x:clip}
 .ticket__precio.largo span{font-size:clamp(84px,8.6vw,140px)}
 .ticket__precio.mlargo span{font-size:clamp(60px,6.2vw,100px)}
 .ticket__conv{margin-top:6px;font-size:.88em;font-weight:600;color:#6c5a8e;max-width:30ch}
+
+/* ===== comprar mientras prueban ===== */
+.tel__compra{position:relative;z-index:3;display:flex;flex-direction:column;align-items:center;gap:8px;margin-top:26px;text-align:center}
+.tel__compra .btn{width:100%;max-width:340px}
+.tel__compra p{font-weight:700;color:#6c5a8e;font-size:.95em}
