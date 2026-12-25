@@ -10,7 +10,7 @@
   var precio = enOferta ? C.precioOferta : C.precioNormal;
   if (!enOferta) {
     $('#antes').textContent = 'Colección completa';
-    $('#nota').textContent = '15 cuentos, pago único';
+    $('#nota').textContent = '14 cuentos, pago único';
     $('#reloj').style.display = 'none';
     $('.sobre').style.display = 'none';
   } else {
@@ -90,7 +90,7 @@
     $('#precioBox').classList.toggle('mlargo', num.length > 6);
 
     // precio por cuento
-    var pc = ahora / 15;
+    var pc = ahora / 14;
     if (MON === 'USD') $('#porCuento').textContent = pc < 1 ? 'menos de US$ 1' : fmt(pc, true);
     else {
       var paso = PASO[MON][1];
@@ -198,7 +198,7 @@
   $('#jugar').addEventListener('click', jugarAqui);
   $$('.tabs button').forEach(function (x) { x.addEventListener('click', function () { elegido = x.dataset.c; tapa(); }); });
 
-  if (!enOferta) $('#bmTxt').textContent = '7 en español + 8 en inglés de regalo';
+  if (!enOferta) $('#bmTxt').textContent = '7 en español + 7 en inglés de regalo';
 
   /* ---------- voces ---------- */
   var vozTxt = {
@@ -222,8 +222,7 @@
     ['gotita', 'droplet', 'Gotita y el fondo del mar', 'Droplet and the Bottom of the Sea'],
     ['yosolito', 'myself', '¡Yo solito!', 'All By Myself!'],
     ['colores', 'play', '¡A jugar! Colores y números', "Let's Play! Colors and Numbers"],
-    ['casita', 'house', '¡A dormir, casita!', 'Good Night, House!'],
-    [null, 'farm', null, 'Good Night, Farm!']
+    ['casita', 'house', '¡A dormir, casita!', 'Good Night, House!']
   ];
   var esImg = function (k) { return 'assets/img/' + k + '.webp' + (k === 'casita' ? '?v=2' : ''); };
   var enImg = function (k) { return 'assets/img/en/' + k + '.webp'; };

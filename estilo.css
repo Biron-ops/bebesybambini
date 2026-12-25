@@ -376,3 +376,10 @@ main{overflow-x:clip}
 .tel__compra{position:relative;z-index:3;display:flex;flex-direction:column;align-items:center;gap:8px;margin-top:26px;text-align:center}
 .tel__compra .btn{width:100%;max-width:340px}
 .tel__compra p{font-weight:700;color:#6c5a8e;font-size:.95em}
+
+/* ===== 7 cuentos en inglés + logo ===== */
+.grilla{display:flex;flex-wrap:wrap;justify-content:center}
+.grilla li{flex:0 0 calc((100% - 3 * clamp(14px,2vw,28px)) / 4)}
+@media(max-width:760px){.grilla li{flex-basis:calc((100% - clamp(14px,2vw,28px)) / 2)}}
+.marca img{border-radius:50%;box-shadow:0 0 0 2px #ffffffcc}
+.marca img{width:46px;height:46px}
