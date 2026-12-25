@@ -5,7 +5,7 @@
 window.BB = {
   // Link de pago (Hotmart, Mercado Pago, Stripe, Gumroad...).
   // Mientras esté vacío, los botones de compra abren un mensaje por Instagram.
-  linkCompra: "https://checkout.dlocalgo.com/validate/recurring/J4DB3v0NYfClgAV0xh2Xjdao0XQRfGlm",
+  linkCompra: "https://checkout.dlocalgo.com/validate/recurring/9tR2Ef7AReu3dNGmoje60WA5JrmJVSEZ",
 
   // Link de pago según la moneda del visitante (le gana a linkCompra).
   // Ejemplo: Mercado Pago para Argentina, y dLocal Go en linkCompra para el resto.
