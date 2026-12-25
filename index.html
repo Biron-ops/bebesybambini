@@ -14,7 +14,7 @@
 <link rel="icon" href="assets/pj/pelusa.svg">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;600;700;800&family=Instrument+Serif:ital@0;1&display=swap">
-<link rel="stylesheet" href="estilo.css?v=6">
+<link rel="stylesheet" href="estilo.css?v=9">
 <script>document.documentElement.classList.add('js')</script>
 <script type="application/ld+json">
 {"@context":"https://schema.org","@type":"Product","name":"Colección de 15 cuentos interactivos","brand":{"@type":"Brand","name":"Bebesybambini"},"description":"7 cuentos interactivos en español y 8 en inglés, con narración de niña o de niño, para celular, tablet y computadora.","image":"assets/img/carrusel1.webp","offers":{"@type":"Offer","priceCurrency":"USD","price":"12","availability":"https://schema.org/InStock"}}
@@ -58,11 +58,14 @@
       <span class="linea"><span class="pal">Cuentos</span></span>
       <span class="linea"><span class="pal">que <em>hablan.</em></span></span>
     </h1>
-    <p class="bajada js-in">15 cuentos interactivos para que tu peque toque, escuche y repita. Con voz de niña o de niño, en español y en inglés.</p>
+    <p class="bajada js-in">Cuentos donde tu peque no solo mira: toca, busca y responde mientras una niña o un niño se lo lee. 7 en español y, de regalo, 8 en inglés.</p>
     <div class="acciones js-in">
-      <a class="btn btn--rosa js-comprar" href="#precio">Quiero los 15 cuentos · <b class="js-precio">US$ 12</b></a>
-      <a class="btn btn--linea" href="#probar">Probar uno gratis</a>
+      <a class="btn btn--rosa js-comprar" href="#precio">Quiero los cuentos · <b class="js-precio">US$ 12</b></a>
+      <a class="btn btn--linea" href="#probar">Probar 2 gratis</a>
     </div>
+    <ul class="confianza js-in">
+      <li>Pago único</li><li>Acceso al instante</li><li>Sin apps ni anuncios</li><li>Celular, tablet o compu</li>
+    </ul>
   </div>
 
   <div class="escena" aria-hidden="true">
@@ -87,22 +90,26 @@
 <!-- PROBAR GRATIS -->
 <section class="probar" id="probar">
   <div class="probar__txt">
-    <p class="num">01 — De regalo</p>
-    <h2 class="h2 js-parte">Antes de comprar, <em>juega</em> uno entero.</h2>
-    <p class="p js-in">“¿Dónde está Pelusa?” es nuestro cuento gratis. La gatita desaparece a la hora de la merienda y tu peque la busca detrás de la cortina, adentro de las cajas y en el ropero.</p>
+    <p class="num">01 — Gratis</p>
+    <h2 class="h2 js-parte">Antes de comprar, <em>jueguen</em> dos enteros.</h2>
+    <p class="p js-in" id="probarTxt">“¿Dónde está Pelusa?” es nuestro cuento gratis en español. La gatita desaparece a la hora de la merienda y tu peque la busca detrás de la cortina, adentro de las cajas y en el ropero.</p>
     <ol class="pasos js-in">
       <li><b>1</b> Sube el volumen.</li>
       <li><b>2</b> Elige quién lo lee: la niña o el niño.</li>
       <li><b>3</b> Toca los dibujos y pasa las páginas.</li>
     </ol>
-    <a class="btn btn--violeta" href="cuentos/pelusa.html" target="_blank" rel="noopener">Abrir a pantalla completa</a>
+    <a class="btn btn--violeta" id="probarFull" href="cuentos/pelusa.html" target="_blank" rel="noopener">Abrir a pantalla completa</a>
   </div>
 
   <div class="tel js-tel">
+    <div class="tabs" role="group" aria-label="Elegir cuento gratis">
+      <button type="button" class="is-on" data-c="pelusa" aria-pressed="true">Español · Pelusa</button>
+      <button type="button" data-c="fluffy" aria-pressed="false">English · Fluffy</button>
+    </div>
     <div class="tel__marco">
       <div class="tel__pantalla">
-        <button class="tel__tapa" id="jugar" type="button" aria-label="Jugar ¿Dónde está Pelusa? aquí">
-          <img src="assets/img/pelusa.webp" alt="Portada del cuento ¿Dónde está Pelusa?">
+        <button class="tel__tapa" id="jugar" type="button" aria-label="Jugar el cuento aquí">
+          <img id="tapaImg" src="assets/img/pelusa.webp" alt="Portada del cuento ¿Dónde está Pelusa?">
           <span class="tel__play"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg> Jugar aquí</span>
         </button>
       </div>
@@ -111,11 +118,28 @@
   </div>
 </section>
 
+<!-- PARA PAPÁS -->
+<section class="padres">
+  <div class="padres__cab">
+    <p class="num">02 — Para papás y mamás</p>
+    <h2 class="h2 js-parte">Pantalla, sí. <em>Pero que sume.</em></h2>
+    <p class="p js-in">Sabemos que a veces el celular es la única forma de hacer la cena tranquilos. Si va a mirar una pantalla, que sea una que le habla, le pregunta y lo hace jugar.</p>
+  </div>
+  <ul class="padres__lista">
+    <li class="js-in" style="--c:#ffd23f"><img src="assets/pj/pelusa.svg" alt=""><h3>Participa, no solo mira</h3><p>Busca, toca y descubre. Cada página espera a que tu peque haga algo.</p></li>
+    <li class="js-in" style="--c:#7cc4ff"><img src="assets/pj/loco.svg" alt=""><h3>Aprende jugando</h3><p>Letras, números, colores, animales y rutinas, sin que parezca una clase.</p></li>
+    <li class="js-in" style="--c:#ff9ccb"><img src="assets/pj/bubo_calma.svg" alt=""><h3>Pone nombre a lo que siente</h3><p>Con Bubo descubre la alegría, la tristeza, el enojo, el miedo y la calma.</p></li>
+    <li class="js-in" style="--c:#b9a4ff"><img src="assets/pj/gotita.svg" alt=""><h3>Dos idiomas, mismos amigos</h3><p>Los mismos cuentos en inglés, para que escuche otro idioma con personajes que ya quiere.</p></li>
+    <li class="js-in" style="--c:#8fe07a"><img src="assets/pj/luna.svg" alt=""><h3>Ayuda a la hora de dormir</h3><p>“¡A dormir, casita!” acompaña la rutina de la noche, cosa por cosa.</p></li>
+    <li class="js-in" style="--c:#ffb36b"><img src="assets/pj/caja.svg" alt=""><h3>Sin anuncios ni apps</h3><p>Lo abres en el navegador y listo. Nada de publicidad ni compras escondidas.</p></li>
+  </ul>
+</section>
+
 <!-- COLECCIÓN (horizontal) -->
 <section class="coleccion" id="coleccion">
   <div class="coleccion__fijo">
     <div class="coleccion__cab">
-      <p class="num">02 — La colección</p>
+      <p class="num">03 — La colección</p>
       <h2 class="h2">Siete cuentos, <em>siete mundos.</em></h2>
     </div>
     <div class="pista" id="pista">
@@ -167,9 +191,9 @@
 <!-- EN INGLÉS -->
 <section class="ingles" id="ingles">
   <div class="ingles__cab">
-    <p class="num">03 — De regalo</p>
+    <p class="num">04 — Bonus</p>
     <h2 class="h2 js-parte">Y además, <em>in English.</em></h2>
-    <p class="p js-in">Con la colección te llevas 8 cuentos en inglés sin pagar nada más. Los mismos personajes, los mismos juegos y la voz de una niña o un niño que les lee en inglés.</p>
+    <p class="p js-in">Pagas los cuentos en español y te regalamos 8 en inglés, sin pagar nada más. Los mismos personajes, los mismos juegos y la voz de una niña o un niño que les lee en inglés.</p>
   </div>
 
   <div class="duo">
@@ -197,7 +221,7 @@
 
 <!-- QUIÉN LEE -->
 <section class="voces">
-  <p class="num num--c">04 — La voz</p>
+  <p class="num num--c">05 — La voz</p>
   <h2 class="h2 h2--c js-parte">Tú eliges <em>quién</em> les lee el cuento.</h2>
   <div class="voces__caras">
     <button class="cara cara--nina is-on" type="button" data-voz="nina" aria-pressed="true"><img src="assets/pj/nina.svg" alt=""><span>Voz de niña</span></button>
@@ -210,7 +234,7 @@
 <!-- EMOCIONES -->
 <section class="emo">
   <div class="emo__cab">
-    <p class="num">05 — Lo que aprenden</p>
+    <p class="num">06 — Lo que aprenden</p>
     <h2 class="h2 js-parte">Jugando, <em>descubren.</em></h2>
     <p class="p js-in">Letras, colores, números, animales, rutinas y emociones. Y como Bubo, aprenden que ese nudo en la panza tiene nombre.</p>
   </div>
@@ -225,7 +249,7 @@
 
 <!-- CÓMO FUNCIONA -->
 <section class="como" id="como">
-  <p class="num">06 — Cómo funciona</p>
+  <p class="num">07 — Cómo funciona</p>
   <h2 class="h2 js-parte">Llega <em>al instante.</em><br>Sin envíos, sin instalar nada.</h2>
   <div class="como__grilla">
     <div class="paso js-in"><span class="paso__n">1</span><h3>Compras</h3><p>Pagas una sola vez, desde donde estés.</p></div>
@@ -244,8 +268,8 @@
   <div class="precio__fondo" aria-hidden="true">
     <img class="pj pj--p1" src="assets/pj/luna.svg" alt=""><img class="pj pj--p2" src="assets/pj/estrella.svg" alt=""><img class="pj pj--p3" src="assets/pj/caja.svg" alt="">
   </div>
-  <p class="num num--c num--claro">07 — El regalo de Reyes</p>
-  <h2 class="h2 h2--c h2--claro js-parte">El regalo que <em>llega esta misma noche.</em></h2>
+  <p class="num num--c num--claro">08 — El regalo de Reyes</p>
+  <h2 class="h2 h2--c h2--claro js-parte">Pagas los de español. <em>Los de inglés, de regalo.</em></h2>
 
   <div class="ticket js-in">
     <div class="ticket__izq">
@@ -257,31 +281,36 @@
       </div>
     </div>
     <div class="ticket__der">
+      <div class="oferta">
+        <div class="oferta__fila"><div><b>7 cuentos interactivos en español</b><span>Pelusa, el tren de las letras, Bubo, Gotita, ¡Yo solito!, colores y números y ¡A dormir, casita!</span></div><strong class="js-precio">US$ 12</strong></div>
+        <div class="oferta__fila oferta__fila--bonus"><div><b><i>Bonus</i> 8 cuentos en inglés</b><span>Las versiones en inglés de cada cuento, más “Good Night, Farm!”.</span></div><strong>Gratis</strong></div>
+      </div>
       <ul class="incluye">
-        <li>7 cuentos interactivos en español</li>
-        <li>8 cuentos en inglés, de regalo</li>
         <li>Voz de niña o de niño, a elección</li>
-        <li>Letras, colores, números, animales, rutinas y emociones</li>
-        <li>Celular, tablet o computadora</li>
+        <li>Celular, tablet o computadora, sin instalar nada</li>
         <li>Acceso al instante en tu correo</li>
       </ul>
-      <a class="btn btn--amarillo btn--grande js-comprar" href="#precio">Quiero los 15 cuentos</a>
-      <p class="ticket__pie">Pago único. ¿Dudas? <a class="js-ig" href="#" target="_blank" rel="noopener">Escríbenos por Instagram</a>.</p>
+      <p class="porcuento">15 cuentos por <b class="js-precio">US$ 12</b>: <b id="porCuento">menos de US$ 1</b> cada uno.</p>
+      <a class="btn btn--amarillo btn--grande js-comprar" href="#precio">Quiero los cuentos · <b class="js-precio">US$ 12</b></a>
+      <p class="ticket__pie">Pago único, sin suscripción. ¿Dudas? <a class="js-ig" href="#" target="_blank" rel="noopener">Escríbenos por Instagram</a>.</p>
     </div>
   </div>
 </section>
 
 <!-- PREGUNTAS -->
 <section class="faq">
-  <p class="num">08 — Preguntas</p>
+  <p class="num">09 — Preguntas</p>
   <h2 class="h2">Lo que <em>siempre</em> nos preguntan.</h2>
   <div class="faq__lista">
     <details><summary>¿Cómo recibo los cuentos?</summary><p>Al comprar, recibes el acceso en tu correo. No hay envíos ni esperas: llegan al instante, incluso la noche del 5 de enero.</p></details>
     <details><summary>¿Hay que instalar algo?</summary><p>No. Se abren en el navegador del celular, la tablet o la computadora, sin descargar aplicaciones.</p></details>
     <details><summary>¿Necesito internet?</summary><p>Sí, necesitas conexión a internet para abrirlos.</p></details>
     <details><summary>¿Quién narra los cuentos?</summary><p>Antes de empezar eliges la voz: una niña o un niño. Puedes cambiarla cuando quieras.</p></details>
-    <details><summary>¿Cuántos cuentos son?</summary><p>Siete en español —¿Dónde está Pelusa?, El tren de las letras, Bubo y el nudo en la panza, Gotita y el fondo del mar, ¡Yo solito!, ¡A jugar! Colores y números y ¡A dormir, casita!— y ocho en inglés de regalo.</p></details>
-    <details><summary>¿Puedo probar antes de comprar?</summary><p>Claro. “¿Dónde está Pelusa?” es gratis y lo puedes jugar completo <a href="#probar">aquí arriba</a>.</p></details>
+    <details><summary>¿Qué estoy pagando exactamente?</summary><p>Pagas los 7 cuentos en español: ¿Dónde está Pelusa?, El tren de las letras, Bubo y el nudo en la panza, Gotita y el fondo del mar, ¡Yo solito!, ¡A jugar! Colores y números y ¡A dormir, casita!. Los 8 cuentos en inglés vienen de regalo, sin costo extra.</p></details>
+    <details><summary>¿Es una suscripción?</summary><p>No. Pagas una sola vez y los cuentos quedan para ti.</p></details>
+    <details><summary>¿Tienen publicidad?</summary><p>No. No hay anuncios ni compras dentro de los cuentos.</p></details>
+    <details><summary>¿Lo puedo regalar?</summary><p>Sí. Es un regalo de Reyes que llega al instante: compras, y el acceso llega al correo, listo para compartir con quien lo vaya a usar.</p></details>
+    <details><summary>¿Puedo probar antes de comprar?</summary><p>Claro. “¿Dónde está Pelusa?” en español y “Where Is Fluffy?” en inglés son gratis y los pueden jugar completos <a href="#probar">aquí arriba</a>.</p></details>
   </div>
 </section>
 
@@ -292,8 +321,9 @@
   </div>
   <h2 class="cierre__t">¿Leemos <em>otro?</em></h2>
   <div class="acciones acciones--c">
-    <a class="btn btn--rosa btn--grande js-comprar" href="#precio">Quiero los 15 cuentos · <b class="js-precio">US$ 12</b></a>
+    <a class="btn btn--rosa btn--grande js-comprar" href="#precio">Quiero los cuentos · <b class="js-precio">US$ 12</b></a>
   </div>
+  <p class="cierre__sub">7 en español + 8 en inglés de regalo · Pago único · Llega al instante</p>
 </section>
 
 </main>
@@ -305,12 +335,13 @@
   <p class="pie__chico">© <span id="anio">2026</span> Bebesybambini</p>
 </footer>
 
+<a class="barra-movil js-comprar" href="#precio"><span><b>15 cuentos · <span class="js-precio">US$ 12</span></b><small id="bmTxt">Precio de Reyes hasta el 6 de enero</small></span><em>Comprar</em></a>
 <a class="flotante js-comprar" href="#precio" aria-label="Comprar los 15 cuentos"><img src="assets/pj/caja.svg" alt=""><span>Regalar · <b class="js-precio">US$ 12</b></span></a>
 
 <script src="config.js?v=1"></script>
 <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/lenis@1.1.13/dist/lenis.min.js"></script>
-<script src="app.js?v=3"></script>
+<script src="app.js?v=5"></script>
 </body>
 </html>

@@ -41,17 +41,42 @@
   if (enOferta) { reloj(); setInterval(reloj, 1000); }
   $('#anio').textContent = new Date().getFullYear();
 
-  /* ---------- Pelusa dentro del teléfono ---------- */
-  var jugar = $('#jugar');
-  jugar.addEventListener('click', function () {
+  /* ---------- cuentos gratis dentro del teléfono ---------- */
+  var GRATIS = {
+    pelusa: { src: 'cuentos/pelusa.html', tapa: 'assets/img/pelusa.webp', titulo: '¿Dónde está Pelusa?',
+      txt: '“¿Dónde está Pelusa?” es nuestro cuento gratis en español. La gatita desaparece a la hora de la merienda y tu peque la busca detrás de la cortina, adentro de las cajas y en el ropero.' },
+    fluffy: { src: 'cuentos/fluffy.html', tapa: 'assets/img/en/fluffy-alto.webp', titulo: 'Where Is Fluffy?',
+      txt: '“Where Is Fluffy?” es el mismo cuento, en inglés y también gratis. Una niña o un niño se lo lee en inglés mientras busca a Fluffy por toda la casa.' }
+  };
+  var elegido = 'pelusa';
+  var pantalla = $('.probar .tel__pantalla');
+  function tapa() {
+    var g = GRATIS[elegido];
+    var f = pantalla.querySelector('iframe'); if (f) f.remove();
+    var b = $('#jugar');
+    if (!b) {
+      b = document.createElement('button'); b.className = 'tel__tapa'; b.id = 'jugar'; b.type = 'button';
+      b.innerHTML = '<img id="tapaImg" alt=""><span class="tel__play"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg> Jugar aquí</span>';
+      pantalla.appendChild(b); b.addEventListener('click', jugarAqui);
+    }
+    $('#tapaImg').src = g.tapa; $('#tapaImg').alt = 'Portada del cuento ' + g.titulo;
+    $('#probarTxt').textContent = g.txt;
+    $('#probarFull').href = g.src;
+    $$('.tabs button').forEach(function (x) { var on = x.dataset.c === elegido; x.classList.toggle('is-on', on); x.setAttribute('aria-pressed', on); });
+  }
+  function jugarAqui() {
+    var g = GRATIS[elegido];
     var f = document.createElement('iframe');
-    f.src = 'cuentos/pelusa.html';
-    f.title = '¿Dónde está Pelusa? — cuento interactivo';
-    f.allow = 'autoplay';
-    jugar.parentNode.appendChild(f);
-    jugar.remove();
-    f.focus();
-  });
+    f.src = g.src; f.title = g.titulo + ' — cuento interactivo'; f.allow = 'autoplay';
+    pantalla.appendChild(f); $('#jugar').remove(); f.focus();
+  }
+  $('#jugar').addEventListener('click', jugarAqui);
+  $$('.tabs button').forEach(function (x) { x.addEventListener('click', function () { elegido = x.dataset.c; tapa(); }); });
+
+  /* ---------- precio por cuento ---------- */
+  var pc = precio / 15;
+  $('#porCuento').textContent = pc < 1 ? 'menos de US$ 1' : 'US$ ' + pc.toFixed(2).replace('.', ',');
+  if (!enOferta) $('#bmTxt').textContent = '7 en español + 8 en inglés de regalo';
 
   /* ---------- voces ---------- */
   var vozTxt = {
@@ -181,7 +206,7 @@
   gsap.to('.escena', { yPercent: 14, ease: 'none', scrollTrigger: { trigger: '.hero', start: 'top top', end: 'bottom top', scrub: true } });
 
   /* ---------- cabecera y botón flotante ---------- */
-  var cab = $('#cab'), flot = $('.flotante'), ult = 0;
+  var cab = $('#cab'), flot = $('.flotante'), bm = $('.barra-movil'), ult = 0;
   ScrollTrigger.create({
     start: 0, end: 'max',
     onUpdate: function (s) {
@@ -192,6 +217,7 @@
       var p = $('#precio').getBoundingClientRect();
       var enPrecio = p.top < innerHeight && p.bottom > 0;
       flot.classList.toggle('is-on', y > h * .8 && !enPrecio);
+      bm.classList.toggle('is-on', y > h * .6 && !enPrecio);
     }
   });
 
