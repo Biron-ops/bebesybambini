@@ -368,3 +368,16 @@
 
   addEventListener('load', function () { ScrollTrigger.refresh(); });
 })();
+/* ---------- botón de WhatsApp ---------- */
+(function () {
+  var a = document.createElement('a'), css = document.createElement('style');
+  a.className = 'wsp';
+  a.href = 'https://wa.me/5492235531905?text=' + encodeURIComponent('Hola, quiero saber más sobre los cuentos');
+  a.target = '_blank';
+  a.rel = 'noopener';
+  a.setAttribute('aria-label', '¿Dudas? Escríbenos por WhatsApp');
+  a.innerHTML = '<svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20l1.300-4A8 8 0 1 1 8.300 19z"/><path d="M9 10.500h6M9 13.500h4"/></svg><span>¿Dudas? Escríbenos</span>';
+  css.textContent = '.wsp{position:fixed;z-index:59;left:16px;bottom:16px;display:flex;align-items:center;gap:8px;min-height:52px;padding:0 18px 0 14px;border-radius:999px;background:#0f7a43;color:#fff;font-weight:800;text-decoration:none;box-shadow:0 5px 0 #095230,0 20px 40px -14px #2a115099}.wsp:focus-visible{outline:3px solid #fff;outline-offset:2px}@media(max-width:760px){.wsp{left:12px;bottom:96px;width:52px;padding:0;justify-content:center}.wsp span{display:none}}';
+  document.head.appendChild(css);
+  document.body.appendChild(a);
+})();
