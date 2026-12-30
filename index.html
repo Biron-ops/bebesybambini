@@ -299,6 +299,8 @@
       <p class="porcuento">14 cuentos por <b class="js-precio">US$ 12</b>: <b id="porCuento">menos de US$ 1</b> cada uno.</p>
       <a class="btn btn--amarillo btn--grande js-comprar" href="#precio">Quiero los cuentos · <b class="js-precio">US$ 12</b></a>
       <p class="ticket__pie">Pago único, sin suscripción. ¿Dudas? <a class="js-ig" href="#" target="_blank" rel="noopener">Escríbenos por Instagram</a>.</p>
+      <!-- Aviso solo para quien paga con Mercado Pago (Argentina). Borrar cuando corrijan el nombre. -->
+      <p class="ticket__pie" id="avisoMP" hidden>Al pagar vas a ver el nombre “La vega 93”: es nuestra cuenta de Mercado Pago. 💛</p>
     </div>
   </div>
 </section>
@@ -350,5 +352,6 @@
 <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/lenis@1.1.13/dist/lenis.min.js"></script>
 <script src="app.js?v=10"></script>
+<script>if(/mercadopago|mpago/.test(document.querySelector('.ticket .js-comprar').href))document.getElementById('avisoMP').hidden=false;</script>
 </body>
 </html>
