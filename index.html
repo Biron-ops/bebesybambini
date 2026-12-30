@@ -342,6 +342,7 @@
   <p>Cuentos interactivos para peques curiosos.</p>
   <a class="pie__ig js-ig" href="#" target="_blank" rel="noopener">Instagram · <span class="js-iguser">@bebesybambini</span></a>
   <p class="pie__chico">© <span id="anio">2026</span> Bebesybambini</p>
+  <p id="avisoPixel" hidden style="font-size:.85em;opacity:.75;text-align:center;padding:0 16px 16px">Usamos el píxel de Meta (Facebook e Instagram) para medir visitas y mejorar nuestros anuncios.</p>
 </footer>
 
 <a class="barra-movil js-comprar" href="#precio"><span><b>14 cuentos · <span class="js-precio">US$ 12</span></b><small id="bmTxt">Precio de Reyes hasta el 6 de enero</small></span><em>Comprar</em></a>
@@ -353,5 +354,19 @@
 <script src="https://cdn.jsdelivr.net/npm/lenis@1.1.13/dist/lenis.min.js"></script>
 <script src="app.js?v=10"></script>
 <script>if(/mercadopago|mpago/.test(document.querySelector('.ticket .js-comprar').href))document.getElementById('avisoMP').hidden=false;</script>
+<!-- Pixel de Meta: mide visitas y toques en "Comprar". Solo se carga para visitas de Argentina (o con #probar-pixel para probarlo). -->
+<script>
+(function(){
+  var ar=/mercadopago|mpago/.test(document.querySelector('.ticket .js-comprar').href);
+  if(!ar&&location.hash!=='#probar-pixel')return;
+  !function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,document,'script','https://connect.facebook.net/en_US/fbevents.js');
+  fbq('init','1652264046220154');
+  fbq('track','PageView');
+  document.querySelectorAll('.js-comprar').forEach(function(a){
+    a.addEventListener('click',function(){fbq('track','InitiateCheckout',{content_name:'14 cuentos'});});
+  });
+  document.getElementById('avisoPixel').hidden=false;
+})();
+</script>
 </body>
 </html>
