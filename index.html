@@ -368,5 +368,44 @@
   document.getElementById('avisoPixel').hidden=false;
 })();
 </script>
+<!-- ventanita previa al pago con Mercado Pago -->
+<style>
+.vpago{margin:auto;width:min(430px,calc(100% - 32px));border:0;border-radius:28px;padding:30px 24px 24px;background:#fff8ea;color:#2a1150;text-align:center;font-family:inherit;font-size:1rem;line-height:1.45;box-shadow:0 30px 80px -20px #000a}
+.vpago::backdrop{background:#170f4fcc}
+.vpago h2{font-size:1.55rem;line-height:1.15;margin:0 20px 14px;font-weight:800}
+.vpago p{margin:0 0 10px;font-weight:600}
+.vpago .btn{display:flex;width:100%;margin:20px 0 18px}
+.vpago__wsp{display:inline-block;padding:8px;color:#0f7a43;font-weight:800}
+.vpago__x{position:absolute;top:10px;right:10px;width:44px;height:44px;border:0;border-radius:50%;background:none;color:inherit;font-size:1.6rem;line-height:1;cursor:pointer}
+</style>
+<dialog class="vpago" id="vpago" aria-labelledby="vpagoT" data-lenis-prevent>
+  <button class="vpago__x" type="button" aria-label="Cerrar">×</button>
+  <h2 id="vpagoT">Estás a un paso de tus 14 cuentos 🎁</h2>
+  <p>Pagas <b id="vpagoP"></b> una sola vez, con Mercado Pago.</p>
+  <p>Vas a ver el nombre “La vega 93”: es nuestra cuenta de cobro.</p>
+  <p>Al terminar, entras directo a los cuentos.</p>
+  <a class="btn btn--rosa btn--grande" id="vpagoPagar" target="_blank" rel="noopener">Ir a pagar</a>
+  <a class="vpago__wsp" id="vpagoWsp" target="_blank" rel="noopener">Tengo una duda: WhatsApp</a>
+</dialog>
+<script>
+(function(){
+  var d=document.getElementById('vpago'),pagar=document.getElementById('vpagoPagar');
+  if(!d.showModal)return;
+  document.getElementById('vpagoWsp').href='https://wa.me/5492235531905?text='+encodeURIComponent('Hola, quiero comprar los cuentos y tengo una duda');
+  document.addEventListener('click',function(e){
+    var a=e.target.closest&&e.target.closest('.js-comprar');
+    if(!a||!/mercadopago|mpago/.test(a.href))return;
+    e.preventDefault();e.stopImmediatePropagation();
+    pagar.href=a.href;
+    document.getElementById('vpagoP').textContent=document.querySelector('.js-precio').textContent;
+    d.showModal();
+  },true);
+  pagar.addEventListener('click',function(){
+    if(window.fbq)fbq('track','InitiateCheckout',{content_name:'14 cuentos'});
+    d.close();
+  });
+  d.addEventListener('click',function(e){if(e.target===d||e.target.className==='vpago__x')d.close();});
+})();
+</script>
 </body>
 </html>
